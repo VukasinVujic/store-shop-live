@@ -1,0 +1,10 @@
+<nav class="toolbar">
+  <a routerLink="/" class="link" aria-label="Home">Home</a>
+</nav>
+
+@if (product$ | async; as p) {
+  <h2>{{ p.name }}</h2>
+  <p>Category: {{ p.category }} — ${{ p.price }}</p>
+} @else {
+  <div>Not found</div>
+}

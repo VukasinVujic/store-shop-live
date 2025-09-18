@@ -1,0 +1,53 @@
+<section class="toolbar">
+  <input [formControl]="search" placeholder="Search products…" />
+  <select
+    [value]="category()"
+    (change)="onCategoryChange($any($event.target).value)"
+  >
+    <option value="all">All</option>
+    <option value="clothes">Clothes</option>
+    <option value="accessories">Accessories</option>
+    <option value="gear">Gear</option>
+  </select>
+  <input
+    type="number"
+    placeholder="Max price"
+    (input)="onMaxPriceChange($any($event.target).value)"
+  />
+
+  @switch (priceTrend$ | async) {
+    @case ("↑") {
+      <span style="margin: 0px 10px" class="trend up">↑</span>
+    }
+    @case ("↓") {
+      <span style="margin: 0px 10px" class="trend down">↓</span>
+    }
+    @default {
+      <span style="margin: 0px 10px" class="trend none">–</span>
+    }
+  }
+
+  <button (click)="checkout()">Checkout</button>
+</section>
+
+@if (loading()) {
+  <div>Loading…</div>
+}
+@let items = (results$ | async) ?? [];
+
+<ul>
+  @for (p of items; track p.id) {
+    <li>
+      <span>{{ p.name }}</span>
+      <small>— {{ p.category }} • ${{ p.price }}</small>
+      <button (click)="addToCart(p)">Add</button>
+      <a [routerLink]="['/product', p.id]">{{ p.name }}</a>
+    </li>
+  }
+</ul>
+
+<h4>Counts by category</h4>
+@let counts = (countsByCategory$ | async) ?? [];
+@for (c of counts; track c.key) {
+  <div>{{ c.key }}: {{ c.count }}</div>
+}
